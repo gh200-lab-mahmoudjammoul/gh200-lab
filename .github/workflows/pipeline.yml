@@ -1,25 +1,35 @@
+
 name: Pipeline
-on: [push, workflow_dispatch]
+
+on:
+  push:
+  workflow_dispatch:
+
 jobs:
   build:
-   runs-on: ubuntu-latest
-   steps:
-     - run: echo building
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Building"
+
   test:
-   needs: build
-   runs-on: ubuntu-latest
-   steps:
-     - run: exit 1 # fail on purpose
-       continue-on-error: false
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1 # Fail on purpose
+        continue-on-error: false
+
   deploy:
-   needs: test
-   if: github.ref == 'regs/heads/main'
-   runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying application"
+
   notify:
-   needs: [build, test, deploy]
-   if: always()
-   runs-on: ubuntu-latest
-   steps:
-     - run: echo "rest result = ${{ needs.test.result}}"
-     - if: failure()
-      run: echo "something went wrong"
+    needs: [build, test, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Test result = ${{ needs.test.result }}"
+      - if: failure()
+        run: echo "Something went wrong"
