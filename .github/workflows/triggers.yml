@@ -9,7 +9,7 @@ on:
   - cron: '30 2 * * *'    # 2:30 utc daily
  workflow_dispatch:
   inputs:
-   environmt:
+   environment:
     type: choice
     options: [dev, staging, prod]
     default: dev
