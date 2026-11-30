@@ -18,7 +18,7 @@ jobs:
   notify:
    needs: [build, test, deploy]
    if: always()
-   runs-on:  ubuntu-latest
+   runs-on: ubuntu-latest
    steps:
      - run: echo "test result = ${{ needs.test.result}}"
      - if: failure()
