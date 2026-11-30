@@ -1,0 +1,25 @@
+name: Pipeline
+on: [push, workflow_dispatch]
+jobs:
+  build:
+   runs-on: ubuntu-latest
+   steps:
+     - run: echo building
+  test:
+   needs: build
+   runs-on: ubuntu-latest
+   steps:
+     - run: exit 1 # fail on purpose
+       continue-on-error: false
+  deploy:
+   needs: test
+   if: github.ref == 'regs/heads/main'
+   runs-on: ubuntu-latest
+  notify:
+   needs: [build, test, deploy]
+   if: always()
+   runs-on:  ubuntu-latest
+   steps:
+     - run: echo "test result = ${{ needs.test.result}}"
+     - if: failure()
+      run: echo "something upstream failed"
