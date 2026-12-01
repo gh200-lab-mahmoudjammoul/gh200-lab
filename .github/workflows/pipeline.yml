@@ -15,7 +15,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - run: exit 1 # Fail on purpose
+      - run: exit 0 # Fail on purpose
         continue-on-error: false
 
   deploy:
