@@ -1,0 +1,18 @@
+name: Commands Lab
+on: workflow_dispatch
+env:
+ APP: demo
+jobs:
+  cmds:
+   runs-on: ubuntu-latest
+   steps:
+     - id: ver
+       run: echo "version=1.2.${{ github.run_number}}" >> "$GITHUB_OUTPUT"
+     - run: echo "BUILD_DATE=$(date +%F)" >> "$GITHUB_ENV"
+     - run: |
+         echo "::group::Details"
+         echo "App $APP version ${{ steps.ver.outputs.version }} built $BUILD_DATE"
+         echo "::endgroup::"
+         echo "::notice title=Version::${{ steps.ver.outputs.version }}"\
+         echo "::warning file=index.js,line=1::Example annotation"
+         SECRET_VALUE="abc123"; echo "::add-mask::$SECRET_VALUE"; echo "value is $SECRET_VALUE"
