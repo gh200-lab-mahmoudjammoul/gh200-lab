@@ -1,0 +1,9 @@
+name: Broken
+on: workflow_dispatch
+jobs:
+ b:
+  runs-on: uubuntu-latest
+  steps:
+    - uses: actions/checkout@v4
+    - run: npm run does-not-exist
+    - run: echo "never reached"
