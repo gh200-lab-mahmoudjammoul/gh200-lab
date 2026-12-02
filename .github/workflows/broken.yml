@@ -1,11 +1,12 @@
 name: Broken
 on: workflow_dispatch
+
 jobs:
- b:
-  runs-on: ubuntu-latest
-  env:
-   ACTIONS_STEP_DEBUG: ${{ vars.ACTIONS_STEP_DEBUG }}
-  steps:
-    - uses: actions/checkout@v4
-    - run: npm run does-not-exist
-    - run: echo "never reached"
+  b:
+    runs-on: ubuntu-latest
+    env:
+      Actions_Step_Debug: ${{ vars.Actions_Step_Debug }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run does-not-exist
+      - run: echo "never reached"
