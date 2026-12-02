@@ -5,7 +5,6 @@ jobs:
   b:
     runs-on: ubuntu-latest
     env:
-      Actions_Step_Debug: ${{ vars.Actions_Step_Debug }}
     steps:
       - uses: actions/checkout@v4
       - run: npm run does-not-exist
